@@ -177,7 +177,70 @@ html[data-theme="noite"] .chip[aria-pressed="true"]{background:var(--accent);col
 .shelf-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .shelf-stats span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-weight:800;color:var(--ink-soft)}
 .shelf-stats b{font-family:var(--serif);font-size:1.15rem;color:var(--ink)}
-.author-select{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;min-height:46px;padding:.45rem 1rem;font-weight:800;color:var(--ink-soft);max-width:100%}
+/* ---------- seletor próprio (autoras + clima do clube) ----------
+   no lugar do seletor padrão do celular: botão e painel nas cores do site */
+.pretty-select{position:relative;max-width:100%}
+.pretty-select.open{z-index:35}
+.author-select{flex:0 1 308px;min-width:min(240px,100%)}
+@media(max-width:620px){.author-select{flex:1 1 100%}}
+.pretty-select-btn{width:100%;display:flex;align-items:center;gap:10px;min-height:48px;
+  border:1.5px solid var(--line);background:var(--surface);border-radius:999px;
+  padding:.45rem .55rem .45rem 1.1rem;font-weight:800;color:var(--ink-soft);text-align:left;
+  box-shadow:var(--shadow-sm);transition:border-color .15s,box-shadow .15s}
+.pretty-select-btn:hover{border-color:var(--accent)}
+.pretty-select-btn:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.pretty-select.open .pretty-select-btn{border-color:var(--accent);color:var(--ink)}
+.pretty-select-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pretty-select-arrow{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:var(--chip);border:1px solid var(--line);color:var(--accent);transition:transform .22s}
+html[data-theme="noite"] .pretty-select-arrow{color:var(--star)}
+.pretty-select-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pretty-select.open .pretty-select-arrow{transform:rotate(180deg)}
+.pretty-select-panel{position:absolute;top:calc(100% + 9px);left:0;z-index:35;
+  width:min(356px,calc(100vw - 40px));min-width:100%;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);padding:8px;transform-origin:top left;
+  animation:prettyIn .2s ease}
+.pretty-select-panel.up{top:auto;bottom:calc(100% + 9px);transform-origin:bottom left}
+.pretty-select-panel[hidden]{display:none}
+@keyframes prettyIn{from{opacity:0;transform:translateY(-7px) scale(.985)}to{opacity:1;transform:none}}
+.pretty-select-panel.up{animation-name:prettyInUp}
+@keyframes prettyInUp{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+.pretty-select-head{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--ink-soft);
+  padding:9px 13px 7px;display:flex;align-items:center;gap:8px}
+.pretty-select-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.pretty-select-head .h-heart{color:var(--accent);font-style:normal}
+html[data-theme="noite"] .pretty-select-head .h-heart{color:var(--star)}
+.pretty-select-list{max-height:min(50vh,372px);overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--accent) transparent;padding-right:2px}
+.pretty-select-list::-webkit-scrollbar{width:6px}
+.pretty-select-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+.pretty-select-list::-webkit-scrollbar-track{background:transparent}
+.pretty-option{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;
+  border-radius:15px;min-height:50px;padding:.6rem .8rem;text-align:left;color:var(--ink);
+  font-weight:700;transition:background .13s}
+.pretty-option + .pretty-option{margin-top:2px}
+.pretty-option:hover,.pretty-option:focus-visible{background:var(--chip);outline:none}
+.pretty-option .pretty-heart{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:var(--chip);border:1px solid var(--line);color:var(--ink-soft);font-size:.92rem;line-height:1}
+.pretty-option .pretty-name{flex:1;min-width:0;line-height:1.3}
+.pretty-option .pretty-count{flex:none;font-size:.78rem;font-weight:800;color:var(--ink-soft);
+  background:var(--chip);border:1px solid var(--line);border-radius:999px;min-width:30px;
+  text-align:center;padding:.14rem .5rem}
+.pretty-option.selected{background:var(--accent);color:var(--accent-ink)}
+.pretty-option.selected:hover,.pretty-option.selected:focus-visible{background:var(--accent)}
+.pretty-option.selected .pretty-heart{background:rgba(255,255,255,.22);border-color:transparent;color:inherit}
+.pretty-option.selected .pretty-count{background:rgba(255,255,255,.22);border-color:transparent;color:inherit}
+.pretty-option.all{border-bottom:1.5px dashed var(--line);border-radius:15px 15px 8px 8px;margin-bottom:6px;padding-bottom:.75rem}
+.pretty-option.all.selected{border-bottom-color:transparent}
+/* variante do clube: botão escuro igual aos outros campos, painel nas cores do site */
+.pretty-select--club .pretty-select-btn{border-radius:12px;min-height:48px;padding:.6rem .55rem .6rem .9rem;
+  background:rgba(18,11,24,.45);border-color:rgba(247,236,220,.35);color:#f7ecdc;box-shadow:none;font-weight:700}
+.pretty-select--club .pretty-select-btn:hover{border-color:#e6c87a}
+.pretty-select--club.open .pretty-select-btn{border-color:#e6c87a;color:#f7ecdc}
+.pretty-select--club .pretty-select-arrow{background:rgba(247,236,220,.1);border-color:rgba(247,236,220,.3);color:#e6c87a}
+.pretty-select--club .pretty-select-panel{width:100%;min-width:0}
+.club-form .field-label{display:block;font-weight:800;font-size:.9rem;margin:14px 0 6px}
 .group-sep{display:flex;align-items:center;gap:14px;margin:40px 0 4px;color:var(--accent)}
 .group-sep:first-child{margin-top:16px}
 .group-sep::before,.group-sep::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -231,8 +294,9 @@ html[data-theme="noite"] .badge.read{background:var(--accent);color:var(--accent
 .quiz-result p{margin:0;color:var(--ink-soft)}
 
 /* ---------- clube ---------- */
-.club{background:var(--deep);color:#f7ecdc;border-radius:26px;padding:clamp(26px,5vw,48px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.club::after{content:"☾";position:absolute;right:-30px;top:-70px;font-size:16rem;color:rgba(201,162,77,.16);line-height:1;pointer-events:none}
+/* overflow visível pra lista do clima de leitura poder abrir sem ser cortada */
+.club{background:var(--deep);color:#f7ecdc;border-radius:26px;padding:clamp(26px,5vw,48px);position:relative;box-shadow:var(--shadow)}
+.club::after{content:"☾";position:absolute;right:2px;top:-34px;font-size:12rem;color:rgba(201,162,77,.16);line-height:1;pointer-events:none}
 .club-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;position:relative;z-index:1}
 @media(max-width:860px){.club-grid{grid-template-columns:1fr}}
 .club h2{font-size:clamp(2rem,4.6vw,2.9rem);margin:.4rem 0 .6rem}
@@ -625,9 +689,16 @@ html[data-theme="noite"] .ph-bar .on{color:var(--star)}
           <button type="button" class="chip" data-filter="lido" aria-pressed="false">✓ Já li</button>
           <button type="button" class="chip" data-filter="quero" aria-pressed="false">♡ Quero ler</button>
         </div>
-        <select class="author-select" id="authorFilter" aria-label="Filtrar por autora ou autor">
-          <option value="">Todas as autoras e autores</option>
-        </select>
+        <div class="pretty-select author-select" id="authorFilterWrap">
+          <button type="button" class="pretty-select-btn" id="authorFilterBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Filtrar por autora ou autor">
+            <span class="pretty-select-label">Todas as autoras e autores</span>
+            <span class="pretty-select-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span>
+          </button>
+          <div class="pretty-select-panel" role="listbox" aria-label="Autoras e autores" hidden>
+            <div class="pretty-select-head">quem você quer ler hoje? <span class="h-heart" aria-hidden="true">♡</span></div>
+            <div class="pretty-select-list" id="authorFilterList"></div>
+          </div>
+        </div>
         <label class="search"><span aria-hidden="true">⌕</span>
           <input type="search" id="search" placeholder="Buscar título, autora ou coleção…" aria-label="Buscar livro">
         </label>
@@ -700,13 +771,23 @@ html[data-theme="noite"] .ph-bar .on{color:var(--star)}
             <p style="margin:0;font-size:.95rem">Preenche aqui e gera seu cartãozinho do clube pra guardar. Depois é só tocar em “Enviar pra Alexsandra”: abre o seu e-mail já preenchido pra mim, você só confirma o envio. Nada fica guardado no site.</p>
             <label for="clubName">Seu nome</label>
             <input id="clubName" name="nome" autocomplete="name" placeholder="Como te chamamos?" required>
-            <label for="clubVibe">Seu clima de leitura</label>
-            <select id="clubVibe" name="clima">
-              <option>Romance com fae e cortes</option>
-              <option>Romance fofo pra aquecer o coração</option>
-              <option>Enemies to lovers, por favor</option>
-              <option>Fantasia épica com um casal no meio</option>
-            </select>
+            <span class="field-label" id="clubVibeLabel">Seu clima de leitura</span>
+            <div class="pretty-select pretty-select--club" id="clubVibeWrap">
+              <input type="hidden" id="clubVibe" name="clima" value="Romance com fae e cortes">
+              <button type="button" class="pretty-select-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="clubVibeLabel">
+                <span class="pretty-select-label">Romance com fae e cortes</span>
+                <span class="pretty-select-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></span>
+              </button>
+              <div class="pretty-select-panel" role="listbox" aria-label="Clima de leitura" hidden>
+                <div class="pretty-select-head">seu clima de leitura <span class="h-heart" aria-hidden="true">♡</span></div>
+                <div class="pretty-select-list">
+                  <button type="button" class="pretty-option selected" role="option" aria-selected="true" data-value="Romance com fae e cortes" data-label="Romance com fae e cortes"><span class="pretty-heart" aria-hidden="true">♥</span><span class="pretty-name">Romance com fae e cortes</span></button>
+                  <button type="button" class="pretty-option" role="option" aria-selected="false" data-value="Romance fofo pra aquecer o coração" data-label="Romance fofo pra aquecer o coração"><span class="pretty-heart" aria-hidden="true">♡</span><span class="pretty-name">Romance fofo pra aquecer o coração</span></button>
+                  <button type="button" class="pretty-option" role="option" aria-selected="false" data-value="Enemies to lovers, por favor" data-label="Enemies to lovers, por favor"><span class="pretty-heart" aria-hidden="true">♡</span><span class="pretty-name">Enemies to lovers, por favor</span></button>
+                  <button type="button" class="pretty-option" role="option" aria-selected="false" data-value="Fantasia épica com um casal no meio" data-label="Fantasia épica com um casal no meio"><span class="pretty-heart" aria-hidden="true">♡</span><span class="pretty-name">Fantasia épica com um casal no meio</span></button>
+                </div>
+              </div>
+            </div>
             <button class="btn" type="submit">Gerar meu cartão do clube</button>
             <div class="club-card" id="clubCard" aria-live="polite"></div>
           </form>
@@ -1421,6 +1502,79 @@ function toast(msg){
   clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show")},2600);
 }
 
+/* ---------- seletor próprio bonitinho ----------
+   botão + painel nas cores do site, no lugar do seletor padrão do celular */
+function closePrettySelects(except){
+  document.querySelectorAll(".pretty-select.open").forEach(function(w){
+    if(w===except) return;
+    w.classList.remove("open");
+    w.querySelector(".pretty-select-btn").setAttribute("aria-expanded","false");
+    w.querySelector(".pretty-select-panel").hidden=true;
+  });
+}
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".pretty-select")) closePrettySelects(null);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape") closePrettySelects(null);
+});
+function initPrettySelect(wrap,onPick){
+  var btn=wrap.querySelector(".pretty-select-btn"),
+      panel=wrap.querySelector(".pretty-select-panel"),
+      label=wrap.querySelector(".pretty-select-label"),
+      list=wrap.querySelector(".pretty-select-list");
+  function options(){return Array.prototype.slice.call(list.querySelectorAll(".pretty-option"))}
+  function setOpen(open,focusSelected){
+    if(open){
+      closePrettySelects(wrap);
+      wrap.classList.add("open");
+      btn.setAttribute("aria-expanded","true");
+      panel.hidden=false;
+      /* se não couber embaixo, abre pra cima */
+      panel.classList.remove("up");
+      var rect=btn.getBoundingClientRect(), ph=panel.offsetHeight;
+      if(window.innerHeight-rect.bottom < ph+18 && rect.top > ph+18) panel.classList.add("up");
+      var sel=list.querySelector(".pretty-option.selected");
+      if(sel){
+        sel.scrollIntoView({block:"nearest"});
+        if(focusSelected) sel.focus();
+      }
+    }else{
+      wrap.classList.remove("open");
+      btn.setAttribute("aria-expanded","false");
+      panel.hidden=true;
+    }
+  }
+  btn.addEventListener("click",function(e){
+    setOpen(!wrap.classList.contains("open"), e.detail===0);
+  });
+  list.addEventListener("click",function(e){
+    var opt=e.target.closest(".pretty-option");
+    if(!opt) return;
+    options().forEach(function(o){
+      var isSel=o===opt;
+      o.classList.toggle("selected",isSel);
+      o.setAttribute("aria-selected",isSel?"true":"false");
+      var heart=o.querySelector(".pretty-heart");
+      if(heart) heart.textContent=isSel?"♥":"♡";
+    });
+    label.textContent=opt.getAttribute("data-label")||opt.textContent.trim();
+    setOpen(false);
+    btn.focus();
+    onPick(opt.getAttribute("data-value")||"");
+  });
+  list.addEventListener("keydown",function(e){
+    var opts=options(), i=opts.indexOf(document.activeElement);
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+      e.preventDefault();
+      var next=e.key==="ArrowDown" ? Math.min(i+1,opts.length-1) : Math.max(i-1,0);
+      if(opts[next]) opts[next].focus();
+    }else if(e.key==="Home"){e.preventDefault(); if(opts[0])opts[0].focus();}
+    else if(e.key==="End"){e.preventDefault(); if(opts.length)opts[opts.length-1].focus();}
+    else if(e.key==="Escape"){setOpen(false); btn.focus();}
+  });
+}
+
 /* ---------- tema dia / noite ---------- */
 var COPY = {
   dia:{mark:"☕",brand:"Capítulo & Café",
@@ -1549,11 +1703,24 @@ function renderBooks(){
   ["statTotal","countTotal"].forEach(function(id){document.getElementById(id).textContent=BOOKS.length});
   ["statRead","countRead"].forEach(function(id){document.getElementById(id).textContent=read});
   ["statWant","countWant"].forEach(function(id){document.getElementById(id).textContent=BOOKS.length-read});
-  var authors=[];
-  BOOKS.forEach(function(b){if(authors.indexOf(b.author)<0)authors.push(b.author)});
+  var authors=[], counts={};
+  BOOKS.forEach(function(b){
+    if(authors.indexOf(b.author)<0)authors.push(b.author);
+    counts[b.author]=(counts[b.author]||0)+1;
+  });
   authors.sort(function(a,b){return a.localeCompare(b,"pt-BR")});
-  $("#authorFilter").innerHTML='<option value="">Todas as autoras e autores</option>'+
-    authors.map(function(a){return '<option value="'+a+'">'+a+'</option>'}).join("");
+  function authorOption(value,name,count,selected,extra){
+    return '<button type="button" class="pretty-option'+(selected?" selected":"")+(extra?" "+extra:"")+
+      '" role="option" aria-selected="'+(selected?"true":"false")+
+      '" data-value="'+esc(value)+'" data-label="'+esc(name)+'">'+
+      '<span class="pretty-heart" aria-hidden="true">'+(selected?"♥":"♡")+'</span>'+
+      '<span class="pretty-name">'+name+'</span>'+
+      '<span class="pretty-count" aria-label="'+count+(count===1?" livro":" livros")+'">'+count+'</span></button>';
+  }
+  $("#authorFilterList").innerHTML=
+    authorOption("","Todas as autoras e autores",BOOKS.length,true,"all")+
+    authors.map(function(a){return authorOption(a,a,counts[a],false,"")}).join("");
+  initPrettySelect($("#authorFilterWrap"),function(v){authorFilter=v;renderBooks()});
 })();
 document.querySelectorAll(".chip").forEach(function(ch){
   ch.addEventListener("click",function(){
@@ -1563,7 +1730,6 @@ document.querySelectorAll(".chip").forEach(function(ch){
   });
 });
 $("#search").addEventListener("input",function(e){query=e.target.value;renderBooks()});
-$("#authorFilter").addEventListener("change",function(e){authorFilter=e.target.value;renderBooks()});
 
 /* ---------- lista ---------- */
 function syncList(){
@@ -1753,6 +1919,7 @@ function mailtoLink(subject,body){
   return "mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
 }
 
+initPrettySelect($("#clubVibeWrap"),function(v){$("#clubVibe").value=v});
 $("#clubForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=$("#clubName").value.trim();
